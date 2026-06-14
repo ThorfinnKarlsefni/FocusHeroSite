@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Support</title>
+  <script src="assets/site-data.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111e;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #f8fbff;
+      --muted: rgba(248,251,255,0.70);
+      --accent: #21dbc4;
+      --gold: #f1d07a;
+      --line: rgba(255,255,255,0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(33,219,196,0.20), transparent 32%),
+        radial-gradient(circle at 78% 20%, rgba(241,208,122,0.16), transparent 30%),
+        linear-gradient(180deg, #07111e 0%, #10251f 56%, #17221a 100%);
+      color: var(--text);
+    }
+    main {
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0 34px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 0.92;
+      margin: 0 0 20px;
+      letter-spacing: 0;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: clamp(18px, 2.4vw, 22px);
+      line-height: 1.55;
+      margin: 0;
+      max-width: 620px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #07111e;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.24);
+    }
+    .ghost {
+      background: var(--panel-strong);
+      color: var(--text);
+      box-shadow: none;
+    }
+    .app-card {
+      justify-self: center;
+      width: min(100%, 360px);
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+      box-shadow: 0 24px 70px rgba(0,0,0,0.30);
+    }
+    .app-card img {
+      display: block;
+      width: 100%;
+      border-radius: 22%;
+    }
+    section {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .tile {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 760px) {
+      main { padding-top: 24px; }
+      nav { margin-bottom: 34px; }
+      .hero { grid-template-columns: 1fr; }
+      .app-card { justify-self: start; max-width: 240px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a class="brand" id="home-link" href="index.html">
+        <img id="nav-icon" src="assets/AppIcon-1024.png" alt="">
+        <span id="nav-name">App Support</span>
+      </a>
+      <div class="nav-links">
+        <a id="privacy-link" href="privacy.html">Privacy</a>
+        <a id="support-link-small" href="#">Support</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <header>
+        <p class="eyebrow">iOS App Support</p>
+        <h1 id="app-name">App Support</h1>
+        <p class="lede" id="app-description"></p>
+        <div class="actions">
+          <a class="button" id="support-link" href="#">Contact Support</a>
+          <a class="button ghost" id="privacy-link-hero" href="privacy.html">Privacy Policy</a>
+        </div>
+      </header>
+
+      <div class="app-card">
+        <img id="app-icon" src="assets/AppIcon-1024.png" alt="">
+      </div>
+    </div>
+
+    <section>
+      <h2>What It Does</h2>
+      <div class="grid" id="feature-grid"></div>
+    </section>
+
+    <section>
+      <h2>Support</h2>
+      <p id="support-copy"></p>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <script>
+    const app = currentApp();
+    document.title = `${app.name} Support`;
+    document.getElementById("home-link").href = homeHref(app);
+    document.getElementById("privacy-link").href = privacyHref(app);
+    document.getElementById("privacy-link-hero").href = privacyHref(app);
+    document.getElementById("support-link").href = app.supportUrl;
+    document.getElementById("support-link-small").href = app.supportUrl;
+    document.getElementById("nav-icon").src = app.icon;
+    document.getElementById("app-icon").src = app.icon;
+    document.getElementById("nav-name").textContent = app.name;
+    document.getElementById("app-name").textContent = app.name;
+    document.getElementById("app-description").textContent = app.description;
+    document.getElementById("support-copy").innerHTML =
+      `For app support, bug reports, feature requests, or privacy questions, use <a href="${app.supportUrl}">GitHub Issues</a>.`;
+    document.getElementById("footer").textContent = `Copyright ${app.copyright}. All rights reserved.`;
+    document.getElementById("feature-grid").innerHTML = app.features
+      .map((feature) => `<div class="tile">${feature}</div>`)
+      .join("");
+  </script>
+</body>
+</html>

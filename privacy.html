@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy</title>
+  <script src="assets/site-data.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111e;
+      --text: #f8fbff;
+      --muted: rgba(248,251,255,0.72);
+      --accent: #21dbc4;
+      --line: rgba(255,255,255,0.14);
+      --panel: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(33,219,196,0.18), transparent 30%),
+        linear-gradient(180deg, var(--bg), #10251f 58%, #17221a);
+      color: var(--text);
+    }
+    main {
+      width: min(820px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 0.95;
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+    .updated {
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    section {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .summary {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      margin-bottom: 26px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a id="home-link" href="index.html">App Support</a>
+      <a id="support-link" href="#">Contact Support</a>
+    </nav>
+
+    <h1 id="title">Privacy Policy</h1>
+    <p class="updated">Last updated: June 14, 2026</p>
+    <p class="summary" id="summary"></p>
+
+    <section>
+      <h2>Data Collection</h2>
+      <p id="collected"></p>
+    </section>
+
+    <section>
+      <h2>Tracking</h2>
+      <p id="tracking"></p>
+    </section>
+
+    <section>
+      <h2>iOS Focus Mode</h2>
+      <p id="focus"></p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p id="contact"></p>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <script>
+    const app = currentApp();
+    document.title = `${app.name} Privacy Policy`;
+    document.getElementById("home-link").href = homeHref(app);
+    document.getElementById("home-link").textContent = `${app.name} Support`;
+    document.getElementById("support-link").href = app.supportUrl;
+    document.getElementById("title").textContent = `${app.name} Privacy Policy`;
+    document.getElementById("summary").textContent =
+      `${app.name} is designed to keep focus settings and progress local to your device.`;
+    document.getElementById("collected").textContent = app.privacy.collected;
+    document.getElementById("tracking").textContent = app.privacy.tracking;
+    document.getElementById("focus").textContent = app.privacy.focus;
+    document.getElementById("contact").innerHTML =
+      `For privacy questions, contact us through <a href="${app.supportUrl}">GitHub Issues</a>.`;
+    document.getElementById("footer").textContent = `Copyright ${app.copyright}. All rights reserved.`;
+  </script>
+</body>
+</html>
